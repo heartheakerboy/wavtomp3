@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wavtomp3.pages.dev/sitemap-index.xml
+

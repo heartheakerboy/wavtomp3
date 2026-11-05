@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ConverterApp } from '../components/ConverterApp';
+import {
+  ShieldCheck,
+  Zap,
+  Cpu,
+  Layers,
+  CheckCircle,
+  HelpCircle,
+  FileAudio,
+  Lock,
+  ArrowRight,
+  HardDrive,
+  Headphones,
+  Sliders,
+  Sparkles,
+} from 'lucide-react';
+
+const title = 'WAV to MP3 Converter – Free Online Audio Converter';
+const description =
+  'Convert WAV to MP3 online for free. Choose 128, 192, 256 or 320 kbps quality. No uploads, no registration, and secure browser-based conversion.';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'WAV to MP3 Converter',
+    url: 'https://wavtomp3.pages.dev/',
+    description: description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any (Web Browser)',
+    browserRequirements: 'Requires JavaScript and HTML5 Web Workers support',
+    offers: {
+      '@type': 'Offer',
+      price: '0.00',
+      priceCurrency: 'USD',
+    },
+    featureList: [
+      '100% Client-Side In-Browser Conversion',
+      'No File Uploads to Remote Servers',
+      'Selectable Bitrates: 128 kbps, 192 kbps, 256 kbps, 320 kbps',
+      'Batch WAV to MP3 Processing',
+      'Direct ZIP Download for Converted MP3s',
+      'Supports 8-bit, 16-bit, 24-bit, and 32-bit PCM WAV',
+      'Mono and Stereo Audio Support',
+      'Audio Waveform and File Playback Preview',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter',
+    url: 'https://wavtomp3.pages.dev/',
+    logo: 'https://wavtomp3.pages.dev/favicon.svg',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Are my audio files uploaded to any server during conversion?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. The conversion is performed entirely inside your web browser using HTML5 File APIs and Web Workers. Your audio data never leaves your computer, phone, or tablet.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What bitrates are available for the MP3 conversion?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'You can choose between 128 kbps (smaller file size for speech), 192 kbps (balanced standard quality, default), 256 kbps (high quality), and 320 kbps (maximum MP3 audio fidelity).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does this converter support 24-bit or 32-bit studio WAV files?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Our custom WAV decoder supports 8-bit, 16-bit, 24-bit studio integer PCM, and 32-bit IEEE floating-point WAV files at any sample rate.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I convert multiple WAV files at once?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, batch conversion is supported for up to 10 files per batch (up to 100 MB per file). You can download files individually or bundle all completed MP3s into a single ZIP archive.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is there any cost, subscription, or registration required?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. The tool is 100% free with no registration, no email signup, no watermarks, and no usage quotas.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-12 sm:pt-16 sm:pb-16 overflow-hidden">
+    <!-- Subtle background gradient glow -->
+    <div class="absolute inset-0 -z-10 pointer-events-none opacity-40 dark:opacity-20 flex justify-center">
+      <div class="w-[600px] h-[350px] bg-gradient-to-tr from-blue-400 to-indigo-300 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/80 mb-6">
+        <Sparkles class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+        <span>Free, In-Browser Audio Encoding • Zero Uploads</span>
+      </div>
+
+      <!-- Main H1 Heading -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto">
+        Free WAV to MP3 Converter
+      </h1>
+
+      <!-- Description -->
+      <p class="mt-4 sm:mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Convert WAV files to MP3 online for free. Choose your preferred audio bitrate and download high-quality MP3 files instantly. No registration or file uploads required.
+      </p>
+
+      <!-- Main Audio Converter Tool (Above the Fold) -->
+      <div class="mt-8 sm:mt-12 text-left">
+        <ConverterApp client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights Grid -->
+  <section class="py-12 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
+            <Lock class="w-6 h-6" />
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              100% Private & Client-Side
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Files are processed locally in your browser memory using Web Workers. Audio never touches external servers or third-party APIs.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+            <Sliders class="w-6 h-6" />
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Studio Bitrates up to 320 kbps
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Select constant bitrates: 128, 192, 256, or 320 kbps. Tailor file size and acoustic detail to your exact listening requirements.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 flex-shrink-0">
+            <Zap class="w-6 h-6" />
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Instant ZIP Batch Export
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Convert multiple WAV audio recordings in parallel. Download individually or package all completed tracks into a single compressed ZIP.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Why Convert WAV to MP3? -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          Why Convert WAV to MP3?
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          Understanding the real-world advantages of converting uncompressed PCM audio into universally supported MP3 format.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
+            <HardDrive class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Dramatic File Size Reduction (75% – 90%)
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Uncompressed WAV files contain raw PCM audio samples that consume approximately 10 MB per minute of stereo audio at CD quality (16-bit / 44.1 kHz). An hour-long podcast or live DJ set can easily consume over 600 MB. By encoding to MP3 at 192 or 320 kbps, file size is reduced by up to 90% without audible degradation for human listeners.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
+            <Headphones class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Universal Hardware & Software Compatibility
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            While WAV is the recording standard in digital audio workstations (DAWs), many smartphones, in-car stereos, smart TVs, podcast distributors, and web players either struggle with large WAV files or reject them outright. MP3 plays natively across virtually every electronic playback device manufactured in the last 25 years.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
+            <Zap class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Faster Sharing, Uploading, and Streaming
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Sending a 50 MB WAV file over email or messaging apps is often blocked by attachment size limits. Converting to a crisp 5 MB MP3 allows immediate sharing via WhatsApp, Slack, Gmail, or cloud drives, drastically speeding up collaboration between musicians, podcasters, voiceover artists, and clients.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
+            <FileAudio class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
+            Standardized ID3 Metadata Tagging
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            WAV metadata support is fragmented across different operating systems. MP3 files use standardized ID3v2 tags, enabling clean embedding of song titles, artist names, album art, release years, and track numbers recognized by media players globally.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: How to Convert WAV to MP3? -->
+  <section class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          How to Convert WAV to MP3 Online
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          Four straightforward steps to transcode your uncompressed audio in seconds.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm mb-4">
+            1
+          </div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">
+            Select WAV Audio
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Drag and drop up to 10 WAV files into the conversion box, or click the browse button to select from your device.
+          </p>
+        </div>
+
+        <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm mb-4">
+            2
+          </div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">
+            Choose Bitrate
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Select from 128 kbps, 192 kbps (recommended), 256 kbps, or 320 kbps according to your quality and file size goals.
+          </p>
+        </div>
+
+        <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm mb-4">
+            3
+          </div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">
+            Encode in Browser
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Click "Convert to MP3". Our Web Worker audio engine processes PCM frames locally on your machine with real-time progress.
+          </p>
+        </div>
+
+        <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm mb-4">
+            4
+          </div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">
+            Download MP3
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Download your converted MP3 tracks individually or export the entire batch at once in a single compressed ZIP file.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: MP3 Bitrate Explained -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          MP3 Bitrate Explained
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          Bitrate measures the number of kilobits processed per second (kbps). Higher bitrates retain finer acoustic nuances at the cost of larger file sizes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl font-bold text-slate-900 dark:text-white">128 kbps</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              Compact Size
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            Produces the smallest file size. Ideal for spoken-word podcasts, audiobooks, lectures, voice memos, and mobile environments where cellular data bandwidth or storage space is severely restricted.
+          </p>
+          <div class="text-xs text-slate-500 space-y-1">
+            <p>• <strong>File size:</strong> ~0.96 MB per minute</p>
+            <p>• <strong>Recommended for:</strong> Speech, interviews, dictations</p>
+          </div>
+        </div>
+
+        <div class="border-2 border-blue-600 dark:border-blue-500 bg-blue-50/20 dark:bg-blue-950/20 rounded-2xl p-6 shadow-xs relative">
+          <div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider">
+            Most Popular
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl font-bold text-slate-900 dark:text-white">192 kbps</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+              Balanced Quality
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            The sweet spot for everyday music listening and streaming. Delivers rich audio fidelity that is virtually indistinguishable from CD quality on standard earphones, desktop speakers, and car sound systems.
+          </p>
+          <div class="text-xs text-slate-600 dark:text-slate-400 space-y-1">
+            <p>• <strong>File size:</strong> ~1.44 MB per minute</p>
+            <p>• <strong>Recommended for:</strong> Music, general streaming, podcasts with background music</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl font-bold text-slate-900 dark:text-white">256 kbps</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              High Quality
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            Premium streaming standard (matching Apple Music AAC bitrate). Preserves intricate high-frequency transient details in cymbals, acoustic guitars, and orchestral recordings on quality studio headphones.
+          </p>
+          <div class="text-xs text-slate-500 space-y-1">
+            <p>• <strong>File size:</strong> ~1.92 MB per minute</p>
+            <p>• <strong>Recommended for:</strong> Critical listening, music sharing with clients</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl font-bold text-slate-900 dark:text-white">320 kbps</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">
+              Maximum MP3 Quality
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            The highest bitrate specification supported by the MPEG-1 Audio Layer III standard. Used by professional DJs, producers, and audio engineers who require the maximum possible acoustic definition in MP3 format.
+          </p>
+          <div class="text-xs text-slate-500 space-y-1">
+            <p>• <strong>File size:</strong> ~2.40 MB per minute</p>
+            <p>• <strong>Recommended for:</strong> DJ sets, archive masters, sound effects</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: WAV vs MP3 Comparison -->
+  <section class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          WAV vs MP3: Technical Comparison
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          Examine the fundamental differences between uncompressed PCM container format (WAV) and psychoacoustically compressed audio (MP3).
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+        <table class="w-full text-left text-sm text-slate-700 dark:text-slate-300">
+          <thead class="bg-slate-50 dark:bg-slate-850 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
+            <tr>
+              <th scope="col" class="py-4 px-6">Feature</th>
+              <th scope="col" class="py-4 px-6 text-blue-600 dark:text-blue-400">WAV (Waveform Audio)</th>
+              <th scope="col" class="py-4 px-6 text-emerald-600 dark:text-emerald-400">MP3 (MPEG-1 Layer III)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Compression Type</td>
+              <td class="py-3.5 px-6">Uncompressed (Lossless PCM)</td>
+              <td class="py-3.5 px-6">Perceptual Lossy Compression</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Typical File Size</td>
+              <td class="py-3.5 px-6">Large (~10 MB per minute)</td>
+              <td class="py-3.5 px-6">Compact (~1.4 MB to 2.4 MB per minute)</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Bit Depth</td>
+              <td class="py-3.5 px-6">8, 16, 24, 32-bit Float/Int</td>
+              <td class="py-3.5 px-6">Decoded to 16-bit PCM equivalent</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Sample Rates</td>
+              <td class="py-3.5 px-6">Up to 192 kHz+</td>
+              <td class="py-3.5 px-6">Standard MPEG rates (32k, 44.1k, 48k)</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Compatibility</td>
+              <td class="py-3.5 px-6">Professional DAWs, PCs, Macs</td>
+              <td class="py-3.5 px-6">100% universal across all devices</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900 dark:text-white">Primary Use Case</td>
+              <td class="py-3.5 px-6">Recording, mixing, mastering studio audio</td>
+              <td class="py-3.5 px-6">Distribution, streaming, sharing, mobile</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Is this WAV converter safe? (Security & Privacy) -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-xl relative overflow-hidden">
+        <!-- Shield watermark icon in background -->
+        <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+          <ShieldCheck class="w-72 h-72" />
+        </div>
+
+        <div class="max-w-3xl relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-6">
+            <Lock class="w-3.5 h-3.5" />
+            <span>Strict Client-Side Guarantee</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Is this WAV to MP3 Converter Safe?
+          </h2>
+
+          <p class="mt-4 text-slate-300 text-base leading-relaxed">
+            Yes, completely safe. Unlike traditional online converters that upload your confidential voice recordings, musical stems, or audio interviews to remote cloud servers, this tool works entirely on your local device.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8 text-sm">
+            <div class="flex items-start gap-3">
+              <CheckCircle class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <strong class="text-white">Zero Server Uploads:</strong>
+                <p class="text-slate-300 text-xs mt-1">Audio files never cross a network cable. You can inspect your browser's Network DevTools tab to verify that zero bytes of audio are transmitted.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <CheckCircle class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <strong class="text-white">No Database Storage:</strong>
+                <p class="text-slate-300 text-xs mt-1">Because there is no backend server or cloud database, there is zero risk of data leaks, server breaches, or file scraping.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <CheckCircle class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <strong class="text-white">Automatic RAM Cleanup:</strong>
+                <p class="text-slate-300 text-xs mt-1">Temporary memory buffers and object URLs are revoked as soon as you clear files or close your browser tab.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <CheckCircle class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <strong class="text-white">Safe DOM & Sandboxed Workers:</strong>
+                <p class="text-slate-300 text-xs mt-1">Web Workers run inside isolated browser sandbox threads, preventing interference with other browser tabs or operating system files.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: Frequently Asked Questions -->
+  <section class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          Everything you need to know about our browser-based WAV to MP3 audio converter.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            Are my audio files uploaded to any server during conversion?
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            No. The conversion is performed entirely inside your web browser using HTML5 File APIs and Web Workers. Your audio data never leaves your computer, phone, or tablet. You can even disconnect your internet after loading the page and the converter will continue to work seamlessly!
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            What bitrates are available for the MP3 conversion?
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            You can choose between 128 kbps (smaller file size for speech), 192 kbps (balanced standard quality, default), 256 kbps (high quality), and 320 kbps (maximum MP3 audio fidelity).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            Does this converter support 24-bit or 32-bit studio WAV files?
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Yes. Our custom WAV decoder supports 8-bit unsigned PCM, 16-bit signed integer PCM, 24-bit studio integer PCM, and 32-bit IEEE floating-point WAV files across mono and stereo configurations.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            Can I convert multiple WAV files at once?
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Yes, batch conversion is supported for up to 10 files per batch (up to 100 MB per file). You can download files individually or bundle all completed MP3s into a single ZIP archive.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            Is there any cost, subscription, or registration required?
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            No. The tool is 100% free with no registration, no email signup, no watermarks, and no usage quotas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, CheckCircle2, Monitor, ShieldCheck, Zap } from 'lucide-react';
+
+const title = 'Convert WAV to MP3 on Windows 11 and 10 – Free & Fast';
+const description = 'How to convert WAV to MP3 on Windows 11 and 10 without downloading third-party software or uploading files. Works directly in Microsoft Edge, Chrome, and Firefox.';
+
+const breadcrumbs = [
+  { name: 'Convert WAV on Windows', url: '/wav-to-mp3-windows/' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  author: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter',
+    logo: 'https://wavtomp3.pages.dev/favicon.svg'
+  },
+  mainEntityOfPage: 'https://wavtomp3.pages.dev/wav-to-mp3-windows/'
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 mb-4">
+        <Monitor class="w-3.5 h-3.5" />
+        <span>Windows OS Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        How to Convert WAV to MP3 on Windows 11 & Windows 10
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Convert your Windows Sound Recorder, Voice Recorder, or DAW WAV files into MP3 format without installing bulky software, bloatware converters, or command-line utilities.
+      </p>
+    </header>
+
+    <div class="my-8 p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-blue-950 dark:text-blue-100">Ready to convert WAV on Windows?</h2>
+        <p class="text-xs text-blue-800/80 dark:text-blue-300 mt-1">Works directly in Microsoft Edge, Google Chrome, Brave, and Firefox.</p>
+      </div>
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0">
+        <span>Convert WAV on Windows</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Why Convert WAV on Windows?
+        </h2>
+        <p>
+          WAV (Waveform Audio) has been the native audio standard on Windows since Windows 3.1. Windows Sound Recorder, Game Bar clips, Audacity exports, and FL Studio projects frequently save recordings as raw WAV files. While Windows Media Player and Windows 11 Media Player can open WAV files, they take up substantial disk space and are inconvenient to email or transfer to flash drives.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Method 1: Using our Free Browser Converter (Recommended)
+        </h2>
+        <p>
+          The fastest and safest method on Windows is using our client-side audio converter:
+        </p>
+        <ol class="list-decimal pl-6 space-y-3 mt-3">
+          <li>Open <strong>File Explorer</strong> on Windows (press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">Win + E</kbd>) and locate your WAV files.</li>
+          <li>Drag and drop the WAV files into the conversion area on our <a href="/" class="text-blue-600 dark:text-blue-400 font-medium underline">homepage</a>.</li>
+          <li>Select your preferred bitrate (e.g. 192 kbps or 320 kbps).</li>
+          <li>Click <strong>Convert to MP3</strong>. Multi-threaded Web Workers encode the audio directly using your PC's CPU cores.</li>
+          <li>Click <strong>Download MP3</strong> or <strong>Download All as ZIP</strong>. The converted MP3s will immediately appear in your Windows <code>Downloads</code> folder.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Why Avoid Suspicious Downloadable Converters?
+        </h2>
+        <p>
+          Many free desktop conversion utilities distributed online come bundled with adware, browser toolbars, or unwanted background services. By converting directly within your secure browser sandbox, your Windows operating system and registry remain untouched and completely safe.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+

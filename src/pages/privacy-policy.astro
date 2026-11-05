@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ShieldCheck, Lock, CheckCircle2 } from 'lucide-react';
+
+const title = 'Privacy Policy – WAV to MP3 Converter';
+const description = 'Our strict privacy policy. Learn why your audio recordings never leave your device and why zero audio data is ever transmitted to or stored on our servers.';
+
+const breadcrumbs = [
+  { name: 'Privacy Policy', url: '/privacy-policy/' }
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-4">
+        <ShieldCheck class="w-3.5 h-3.5" />
+        <span>Privacy First</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        Privacy Policy
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+      </p>
+    </header>
+
+    <div class="p-6 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 mb-8">
+      <h2 class="text-base font-bold text-emerald-950 dark:text-emerald-100 flex items-center gap-2">
+        <Lock class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+        The Core Commitment: 100% Client-Side Audio Processing
+      </h2>
+      <p class="text-xs sm:text-sm text-emerald-900/80 dark:text-emerald-300/90 mt-2 leading-relaxed">
+        Your files never leave your device. All audio decoding, sample manipulation, and MP3 encoding occur solely within your web browser's local memory. No audio bytes, metadata tags, or file contents are ever uploaded to, transmitted across, or stored upon our servers.
+      </p>
+    </div>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          1. Information We Do NOT Collect
+        </h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Audio Files:</strong> We never receive, upload, inspect, or process your WAV files or converted MP3 files.</li>
+          <li><strong>Audio Content & Transcripts:</strong> We do not listen to, analyze, transcribe, or retain audio recordings.</li>
+          <li><strong>File Names:</strong> We strictly avoid sending user-controlled file names to external logging or analytics services.</li>
+          <li><strong>Personal Information:</strong> We do not ask for your name, email address, physical address, or phone number. No accounts or registrations are used.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          2. Local Storage and Memory Management
+        </h2>
+        <p>
+          When you select a file, the browser creates a temporary local object URL (e.g. <code>blob:https://...</code>) that points directly to your computer's internal RAM. When you click "Clear All Files" or close your browser tab, all temporary memory allocations and object URLs are immediately revoked and garbage collected.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          3. Anonymous Usage Analytics
+        </h2>
+        <p>
+          To maintain server uptime, monitor conversion performance, and evaluate features, we may collect anonymous aggregate telemetry (such as total conversions completed or selected bitrate). These analytics events strictly omit audio files, file names, personal identifiers, or IP addresses.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          4. Content Security and Third Parties
+        </h2>
+        <p>
+          We employ strict Content Security Policies (CSP) to ensure that external scripts cannot tamper with or extract audio data from your browser session. Our site relies exclusively on modern, standards-compliant web technologies including Web Workers, Web Audio API, and verified open-source libraries.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          5. Contacting Us
+        </h2>
+        <p>
+          If you have questions regarding this Privacy Policy or the client-side architecture of our application, please visit our <a href="/contact/" class="text-blue-600 dark:text-blue-400 font-medium underline">Contact page</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+

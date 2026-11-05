@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, CheckCircle2, Sliders, ShieldCheck, Download, HelpCircle, HardDrive } from 'lucide-react';
+
+const title = 'How to Convert WAV to MP3 Online – Complete Step-by-Step Guide';
+const description = 'Learn how to easily convert uncompressed WAV audio files into high-quality MP3 format in your browser. Step-by-step instructions, bitrate tips, and audio optimization.';
+
+const breadcrumbs = [
+  { name: 'How to Convert WAV to MP3', url: '/how-to-convert-wav-to-mp3/' }
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: description,
+    author: {
+      '@type': 'Organization',
+      name: 'WAV to MP3 Converter'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'WAV to MP3 Converter',
+      logo: 'https://wavtomp3.pages.dev/favicon.svg'
+    },
+    mainEntityOfPage: 'https://wavtomp3.pages.dev/how-to-convert-wav-to-mp3/'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Convert WAV to MP3 Online',
+    description: 'A 4-step tutorial on converting uncompressed WAV files into MP3 format without uploading files to a server.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Select your WAV files',
+        text: 'Drag and drop your WAV audio recordings into the web converter box or click to select them from your local device storage.'
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Choose your desired MP3 bitrate',
+        text: 'Select between 128 kbps (small size), 192 kbps (standard balanced), 256 kbps (high quality), or 320 kbps (maximum quality).'
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Process audio locally',
+        text: 'Click Convert to MP3. The browser decodes PCM data and encodes MP3 frames locally via Web Workers.'
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Download converted MP3 audio',
+        text: 'Download your new MP3 files individually or export them all together in a single ZIP archive.'
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 mb-4">
+        <span>Audio Conversion Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        How to Convert WAV to MP3 Online
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        A step-by-step walkthrough explaining how to transcode large, uncompressed WAV audio files into lightweight, universally compatible MP3 files without installing heavy software or uploading confidential audio to third-party servers.
+      </p>
+    </header>
+
+    <!-- Quick CTA Box -->
+    <div class="my-8 p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-blue-950 dark:text-blue-100">Ready to convert audio now?</h2>
+        <p class="text-xs text-blue-800/80 dark:text-blue-300 mt-1">Our free browser converter requires no downloads, no account, and no file uploads.</p>
+      </div>
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0">
+        <span>Open Free Converter</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step 1: Choose Your WAV Audio Files
+        </h2>
+        <p>
+          Waveform Audio File Format (WAV) is the default uncompressed container used by recording studios, digital audio workstations (DAWs), and handheld audio recorders. Because WAV contains linear pulse-code modulation (LPCM) audio without data compression, a 5-minute song can easily exceed 50 megabytes.
+        </p>
+        <p class="mt-3">
+          To begin, navigate to the <a href="/" class="text-blue-600 dark:text-blue-400 font-medium underline">WAV to MP3 Converter homepage</a>. You can drag and drop your WAV files straight into the upload container or tap the <strong>Select WAV Files</strong> button. The converter accepts up to 10 files simultaneously and accommodates files up to 100 MB each.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step 2: Select the Appropriate MP3 Bitrate
+        </h2>
+        <p>
+          The bitrate directly controls how many kilobits of data are allocated to represent one second of playback. Choosing the right bitrate is a trade-off between acoustic fidelity and file compactness:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 mt-3">
+          <li><strong>128 kbps:</strong> Best for voice notes, podcasts, spoken lectures, and audiobooks. It yields the smallest file size (~0.96 MB per minute).</li>
+          <li><strong>192 kbps (Default):</strong> The recommended standard for general music listening, streaming, and podcast distribution. Delivers full dynamic range with minimal size footprint (~1.44 MB per minute).</li>
+          <li><strong>256 kbps:</strong> Ideal for audiophiles, instrumental music, and high-quality background audio for video projects (~1.92 MB per minute).</li>
+          <li><strong>320 kbps:</strong> Maximum possible MP3 resolution. Recommended for DJ performances, sound effects libraries, and client review copies (~2.40 MB per minute).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step 3: In-Browser Encoding via Web Workers
+        </h2>
+        <p>
+          Click the <strong>Convert to MP3</strong> button. Unlike traditional converters that transmit your files across the internet to an external server farm, our converter executes the conversion locally on your processor using an isolated Web Worker thread.
+        </p>
+        <p class="mt-3">
+          This brings significant benefits:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 mt-3">
+          <li><strong>Zero Upload Latency:</strong> No waiting for gigabytes of audio to upload over slow home or mobile internet connections.</li>
+          <li><strong>Complete Privacy:</strong> Your audio is never stored in a remote database or heard by third parties.</li>
+          <li><strong>Responsive UI:</strong> The main user interface remains smooth and interactive while the background worker encodes your audio.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step 4: Preview and Download Your MP3s
+        </h2>
+        <p>
+          Once conversion finishes, you can preview the generated MP3 directly using the integrated audio player. Compare the converted audio against your source WAV to verify that frequencies, stereo separation, and timing are intact.
+        </p>
+        <p class="mt-3">
+          Finally, download individual MP3 tracks or click <strong>Download All as ZIP</strong> to bundle your converted playlist into a single archive file.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+

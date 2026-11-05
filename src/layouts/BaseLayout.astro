@@ -1,0 +1,136 @@
+---
+import { Header } from '../components/Header';
+import { Footer } from '../components/Footer';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime: string;
+    author?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  schema,
+  breadcrumbs,
+  articleMeta,
+} = Astro.props;
+
+const siteUrl = 'https://wavtomp3.pages.dev';
+const canonicalUrl = new URL(canonicalPath, siteUrl).href;
+const ogImageUrl = new URL('/og-image.png', siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={articleMeta ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content="WAV to MP3 Converter" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Pre-theme script to avoid flash of light in dark mode -->
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      })();
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    <!-- Structured Data JSON-LD -->
+    {schema && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema)}
+      />
+    )}
+
+    <!-- Optional Google Analytics 4 -->
+    {import.meta.env.PUBLIC_GA_ID && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_ID}`}
+        />
+        <script is:inline define:vars={{ gaId: import.meta.env.PUBLIC_GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <Header client:load />
+
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <div class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 py-2.5">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+          <ol class="flex items-center space-x-2">
+            <li>
+              <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+            </li>
+            {breadcrumbs.map((crumb, idx) => (
+              <li class="flex items-center space-x-2">
+                <span class="text-slate-400 dark:text-slate-600">/</span>
+                {idx === breadcrumbs.length - 1 ? (
+                  <span class="font-medium text-slate-800 dark:text-slate-200" aria-current="page">{crumb.name}</span>
+                ) : (
+                  <a href={crumb.url} class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{crumb.name}</a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    )}
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer client:idle />
+  </body>
+</html>
+

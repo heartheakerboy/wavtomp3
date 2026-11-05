@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, CheckCircle2, Laptop, ShieldCheck } from 'lucide-react';
+
+const title = 'Convert WAV to MP3 on Mac (macOS Sonoma, Sequoia, & Earlier)';
+const description = 'Easily convert WAV audio to MP3 on macOS without installing third-party apps or launching Apple Music encoder. Fast, private, in-browser conversion in Safari and Chrome.';
+
+const breadcrumbs = [
+  { name: 'Convert WAV on Mac', url: '/wav-to-mp3-mac/' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  author: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter',
+    logo: 'https://wavtomp3.pages.dev/favicon.svg'
+  },
+  mainEntityOfPage: 'https://wavtomp3.pages.dev/wav-to-mp3-mac/'
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 mb-4">
+        <Laptop class="w-3.5 h-3.5" />
+        <span>macOS Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        How to Convert WAV to MP3 on Mac (macOS)
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Quickly transcode Logic Pro stems, GarageBand bounces, and Voice Memos from uncompressed WAV to compact MP3 files directly inside Safari, Google Chrome, or Arc on macOS.
+      </p>
+    </header>
+
+    <div class="my-8 p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-blue-950 dark:text-blue-100">Ready to convert WAV on your Mac?</h2>
+        <p class="text-xs text-blue-800/80 dark:text-blue-300 mt-1">Runs natively on Apple Silicon (M1/M2/M3/M4) and Intel Macs.</p>
+      </div>
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0">
+        <span>Convert WAV on Mac</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          The Limitations of the Native Apple Music App
+        </h2>
+        <p>
+          Historically, macOS users used iTunes or the Apple Music app to convert audio files. However, converting via Apple Music requires importing tracks into your personal music library, navigating deep into <em>Preferences &gt; Files &gt; Import Settings</em> to switch the encoder, creating an MP3 copy, and subsequently digging into Finder to extract the exported file.
+        </p>
+        <p class="mt-3">
+          Our browser converter simplifies this into a drag-and-drop workflow that requires zero changes to your Apple Music settings.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step-by-Step Instructions for Mac Users
+        </h2>
+        <ol class="list-decimal pl-6 space-y-3 mt-3">
+          <li>Open <strong>Safari</strong>, <strong>Chrome</strong>, or your preferred browser on Mac.</li>
+          <li>Open <strong>Finder</strong> and locate your WAV files (often in your <code>Downloads</code>, <code>Music</code>, or GarageBand project folders).</li>
+          <li>Drag your WAV files directly from Finder into the converter on our <a href="/" class="text-blue-600 dark:text-blue-400 font-medium underline">homepage</a>.</li>
+          <li>Choose your target bitrate (128, 192, 256, or 320 kbps).</li>
+          <li>Click <strong>Convert to MP3</strong>. Apple Silicon's high-efficiency performance cores will transcode the files in fractions of a second.</li>
+          <li>Save the resulting MP3 or ZIP directly to your <code>Downloads</code> folder.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Support for Logic Pro & GarageBand High-Res Audio
+        </h2>
+        <p>
+          Logic Pro and professional audio interfaces on macOS routinely export audio at 24-bit / 48 kHz or 96 kHz. Our browser audio converter features a built-in integer/float PCM parser and linear interpolation resampler, allowing even high-definition studio exports to convert smoothly without distortion or format mismatch errors.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+

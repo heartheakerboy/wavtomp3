@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, CheckCircle2, Smartphone, ShieldCheck } from 'lucide-react';
+
+const title = 'Convert WAV to MP3 on iPhone & iPad (iOS) – Free & No App Required';
+const description = 'How to convert WAV audio files to MP3 on your iPhone and iPad using Mobile Safari. No App Store downloads, no subscriptions, and 100% private in-browser conversion.';
+
+const breadcrumbs = [
+  { name: 'Convert WAV on iPhone', url: '/wav-to-mp3-iphone/' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  author: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter',
+    logo: 'https://wavtomp3.pages.dev/favicon.svg'
+  },
+  mainEntityOfPage: 'https://wavtomp3.pages.dev/wav-to-mp3-iphone/'
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 mb-4">
+        <Smartphone class="w-3.5 h-3.5" />
+        <span>iOS & iPadOS Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        How to Convert WAV to MP3 on iPhone and iPad
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Convert WAV voice recordings, messaging attachments, and Files app audio to MP3 format on iOS without paying for scammy subscription apps from the App Store.
+      </p>
+    </header>
+
+    <div class="my-8 p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-blue-950 dark:text-blue-100">Ready to convert audio on iOS?</h2>
+        <p class="text-xs text-blue-800/80 dark:text-blue-300 mt-1">Works seamlessly on Mobile Safari, Chrome, and Orion on iPhone & iPad.</p>
+      </div>
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0">
+        <span>Convert on iPhone Now</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          The Problem with App Store "Audio Converters"
+        </h2>
+        <p>
+          Searching the iOS App Store for "WAV to MP3" reveals dozens of apps demanding recurring weekly or monthly subscriptions ($4.99/week to $9.99/month), aggressively forcing advertisements, or transmitting your personal voice recordings to unknown third-party cloud servers.
+        </p>
+        <p class="mt-3">
+          Our online converter requires zero App Store installation. Thanks to iOS Safari's native WebAssembly and Web Worker support, you can transcode audio locally on your iPhone with zero fees and total privacy.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step-by-Step Instructions on iPhone and iPad
+        </h2>
+        <ol class="list-decimal pl-6 space-y-3 mt-3">
+          <li>Open <strong>Safari</strong> on your iPhone or iPad and head to our <a href="/" class="text-blue-600 dark:text-blue-400 font-medium underline">WAV to MP3 Converter</a>.</li>
+          <li>Tap <strong>Select WAV Files</strong>. iOS will open the file selection sheet with options for <em>Photo Library</em>, <em>Take Photo</em>, or <strong>Choose Files</strong>.</li>
+          <li>Tap <strong>Choose Files</strong> and browse to your file in the iOS <strong>Files app</strong> (iCloud Drive or <em>On My iPhone</em>).</li>
+          <li>Pick your desired bitrate (128, 192, 256, or 320 kbps).</li>
+          <li>Tap <strong>Convert to MP3</strong>. Watch the real-time progress indicator as iOS processes the audio locally.</li>
+          <li>Tap <strong>Download MP3</strong>. Safari will save the resulting MP3 directly into your iPhone's <code>Downloads</code> folder in the Files app.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          How to Play Converted MP3s on iOS
+        </h2>
+        <p>
+          Once downloaded, open the <strong>Files</strong> app on your iPhone, navigate to <strong>Downloads</strong>, and tap your new MP3 file. iOS will play it immediately in the native media player. You can also tap the <strong>Share</strong> icon to send it via AirDrop, WhatsApp, Mail, or save it to other audio applications.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+

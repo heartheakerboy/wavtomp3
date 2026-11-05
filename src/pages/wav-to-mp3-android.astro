@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ArrowRight, CheckCircle2, Smartphone, ShieldCheck } from 'lucide-react';
+
+const title = 'Convert WAV to MP3 on Android Phones & Tablets – 100% Free';
+const description = 'Easily convert WAV audio to MP3 on Samsung Galaxy, Google Pixel, Xiaomi, and other Android devices. No Play Store app downloads, zero data usage after load, 100% private.';
+
+const breadcrumbs = [
+  { name: 'Convert WAV on Android', url: '/wav-to-mp3-android/' }
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  author: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'WAV to MP3 Converter',
+    logo: 'https://wavtomp3.pages.dev/favicon.svg'
+  },
+  mainEntityOfPage: 'https://wavtomp3.pages.dev/wav-to-mp3-android/'
+};
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schema={schema}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-4">
+        <Smartphone class="w-3.5 h-3.5" />
+        <span>Android OS Guide</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        How to Convert WAV to MP3 on Android (Samsung, Pixel, & More)
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Convert your voice notes, call recordings, music samples, and WhatsApp audio clips from WAV to MP3 format on Android without installing ad-filled converter apps.
+      </p>
+    </header>
+
+    <div class="my-8 p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-blue-950 dark:text-blue-100">Ready to convert on Android?</h2>
+        <p class="text-xs text-blue-800/80 dark:text-blue-300 mt-1">Works seamlessly in Google Chrome, Samsung Internet, Firefox, and Brave.</p>
+      </div>
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs flex-shrink-0">
+        <span>Convert on Android</span>
+        <ArrowRight class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Why Convert WAV to MP3 on Android?
+        </h2>
+        <p>
+          Android devices support a wide array of audio file formats, but uncompressed WAV files can rapidly consume internal storage space. Furthermore, messaging apps such as WhatsApp, Telegram, and Discord frequently compress or refuse to send uncompressed audio attachments larger than 16 MB. Converting a 60 MB WAV voice track to a 5 MB MP3 solves transmission and storage issues immediately.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Step-by-Step Instructions on Android
+        </h2>
+        <ol class="list-decimal pl-6 space-y-3 mt-3">
+          <li>Open <strong>Chrome</strong> or <strong>Samsung Internet</strong> on your phone or tablet and visit our <a href="/" class="text-blue-600 dark:text-blue-400 font-medium underline">converter homepage</a>.</li>
+          <li>Tap <strong>Select WAV Files</strong>. The Android system file picker will open.</li>
+          <li>Navigate to your <strong>Files</strong> or <strong>Audio</strong> category and choose the WAV recording you want to convert.</li>
+          <li>Choose your target MP3 bitrate:
+            <ul class="list-disc pl-5 mt-1 space-y-1 text-xs">
+              <li><strong>128 kbps:</strong> Best for voice and speech to save storage.</li>
+              <li><strong>192 kbps:</strong> Best all-around quality for songs and podcasts.</li>
+              <li><strong>320 kbps:</strong> Maximum fidelity for music tracks and DJ sets.</li>
+            </ul>
+          </li>
+          <li>Tap <strong>Convert to MP3</strong>. Your phone's ARM processor encodes the audio locally in the background.</li>
+          <li>Tap <strong>Download MP3</strong>. Android will save the file to your <code>Download</code> folder.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          Batch Conversion & ZIP Export on Mobile
+        </h2>
+        <p>
+          If you have multiple voice notes or tracks to convert, you can select up to 10 WAV files simultaneously. Once finished, tapping <strong>Download All as ZIP</strong> bundles all converted MP3s into a single <code>.zip</code> archive, which can be extracted directly using the native "My Files" or "Files by Google" app on Android.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
