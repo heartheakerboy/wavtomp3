@@ -13,10 +13,10 @@ export interface AudioItem {
   channels?: number;
   sampleRate?: number;
   bitDepth?: number;
+  encodedBitrate?: SupportedBitrate;
   error?: string;
   wavUrl?: string;
   mp3Blob?: Blob;
   mp3Url?: string;
   mp3Size?: number;
 }
-

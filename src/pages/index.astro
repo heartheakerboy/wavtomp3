@@ -4,22 +4,31 @@ import { ConverterApp } from '../components/ConverterApp';
 import {
   ShieldCheck,
   Zap,
-  Cpu,
-  Layers,
   CheckCircle,
   HelpCircle,
   FileAudio,
   Lock,
-  ArrowRight,
   HardDrive,
   Headphones,
   Sliders,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 
 const title = 'WAV to MP3 Converter – Free Online Audio Converter';
 const description =
   'Convert WAV to MP3 online for free. Choose 128, 192, 256 or 320 kbps quality. No uploads, no registration, and secure browser-based conversion.';
+
+const appFeatures = [
+  '100% Client-Side In-Browser Conversion',
+  'No File Uploads to Remote Servers',
+  'Selectable Bitrates: 128 kbps, 192 kbps, 256 kbps, 320 kbps',
+  'Batch WAV to MP3 Processing',
+  'Direct ZIP Download for Converted MP3s',
+  'Supports 8-bit, 16-bit, 24-bit, and 32-bit PCM WAV',
+  'Mono and Stereo Audio Support',
+  'Audio Playback Preview Before and After Conversion',
+];
 
 const schema = [
   {
@@ -36,16 +45,22 @@ const schema = [
       price: '0.00',
       priceCurrency: 'USD',
     },
-    featureList: [
-      '100% Client-Side In-Browser Conversion',
-      'No File Uploads to Remote Servers',
-      'Selectable Bitrates: 128 kbps, 192 kbps, 256 kbps, 320 kbps',
-      'Batch WAV to MP3 Processing',
-      'Direct ZIP Download for Converted MP3s',
-      'Supports 8-bit, 16-bit, 24-bit, and 32-bit PCM WAV',
-      'Mono and Stereo Audio Support',
-      'Audio Waveform and File Playback Preview',
-    ],
+    featureList: appFeatures,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'WAV to MP3 Converter',
+    url: 'https://wavtomp3.pages.dev/',
+    description: description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Windows, macOS, iOS, Android, Linux',
+    offers: {
+      '@type': 'Offer',
+      price: '0.00',
+      priceCurrency: 'USD',
+    },
+    featureList: appFeatures,
   },
   {
     '@context': 'https://schema.org',
@@ -409,7 +424,7 @@ const schema = [
 
       <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
         <table class="w-full text-left text-sm text-slate-700 dark:text-slate-300">
-          <thead class="bg-slate-50 dark:bg-slate-850 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
+          <thead class="bg-slate-50 dark:bg-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
             <tr>
               <th scope="col" class="py-4 px-6">Feature</th>
               <th scope="col" class="py-4 px-6 text-blue-600 dark:text-blue-400">WAV (Waveform Audio)</th>
@@ -526,56 +541,71 @@ const schema = [
         </p>
       </div>
 
-      <div class="space-y-4">
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            Are my audio files uploaded to any server during conversion?
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+      <div class="space-y-3">
+        <details open class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <summary class="flex items-center justify-between gap-3 p-5 cursor-pointer list-none text-base font-bold text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5">
+              <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <span>Are my audio files uploaded to any server during conversion?</span>
+            </span>
+            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />
+          </summary>
+          <p class="px-5 pb-5 pt-0 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             No. The conversion is performed entirely inside your web browser using HTML5 File APIs and Web Workers. Your audio data never leaves your computer, phone, or tablet. You can even disconnect your internet after loading the page and the converter will continue to work seamlessly!
           </p>
-        </div>
+        </details>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            What bitrates are available for the MP3 conversion?
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <summary class="flex items-center justify-between gap-3 p-5 cursor-pointer list-none text-base font-bold text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5">
+              <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <span>What bitrates are available for the MP3 conversion?</span>
+            </span>
+            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />
+          </summary>
+          <p class="px-5 pb-5 pt-0 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             You can choose between 128 kbps (smaller file size for speech), 192 kbps (balanced standard quality, default), 256 kbps (high quality), and 320 kbps (maximum MP3 audio fidelity).
           </p>
-        </div>
+        </details>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            Does this converter support 24-bit or 32-bit studio WAV files?
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <summary class="flex items-center justify-between gap-3 p-5 cursor-pointer list-none text-base font-bold text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5">
+              <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <span>Does this converter support 24-bit or 32-bit studio WAV files?</span>
+            </span>
+            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />
+          </summary>
+          <p class="px-5 pb-5 pt-0 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             Yes. Our custom WAV decoder supports 8-bit unsigned PCM, 16-bit signed integer PCM, 24-bit studio integer PCM, and 32-bit IEEE floating-point WAV files across mono and stereo configurations.
           </p>
-        </div>
+        </details>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            Can I convert multiple WAV files at once?
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <summary class="flex items-center justify-between gap-3 p-5 cursor-pointer list-none text-base font-bold text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5">
+              <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <span>Can I convert multiple WAV files at once?</span>
+            </span>
+            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />
+          </summary>
+          <p class="px-5 pb-5 pt-0 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             Yes, batch conversion is supported for up to 10 files per batch (up to 100 MB per file). You can download files individually or bundle all completed MP3s into a single ZIP archive.
           </p>
-        </div>
+        </details>
 
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            Is there any cost, subscription, or registration required?
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <summary class="flex items-center justify-between gap-3 p-5 cursor-pointer list-none text-base font-bold text-slate-900 dark:text-white">
+            <span class="flex items-center gap-2.5">
+              <HelpCircle class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <span>Is there any cost, subscription, or registration required?</span>
+            </span>
+            <ChevronDown class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />
+          </summary>
+          <p class="px-5 pb-5 pt-0 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             No. The tool is 100% free with no registration, no email signup, no watermarks, and no usage quotas.
           </p>
-        </div>
+        </details>
       </div>
     </div>
   </section>

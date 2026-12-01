@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, Volume2, RotateCcw } from 'lucide-react';
+import { Play, Pause, RotateCcw } from 'lucide-react';
 import { formatDuration } from '../lib/file-utils';
 
 interface AudioPreviewProps {
@@ -81,8 +81,6 @@ export const AudioPreview: React.FC<AudioPreviewProps> = ({ src, label, duration
     audio.play().catch(() => {});
   };
 
-  const progressPct = duration > 0 ? (currentTime / duration) * 100 : 0;
-
   return (
     <div className="flex items-center gap-3 bg-slate-100/80 dark:bg-slate-800/80 rounded-lg px-3 py-2 border border-slate-200 dark:border-slate-700 w-full text-xs">
       <audio ref={audioRef} src={src} preload="metadata" />
@@ -112,7 +110,7 @@ export const AudioPreview: React.FC<AudioPreviewProps> = ({ src, label, duration
             step="0.01"
             value={currentTime}
             onChange={handleSeek}
-            className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-none"
+            className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
             aria-label={`Seek ${label}`}
           />
         </div>
@@ -121,7 +119,7 @@ export const AudioPreview: React.FC<AudioPreviewProps> = ({ src, label, duration
       <button
         type="button"
         onClick={restartAudio}
-        className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+        className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
         title="Restart playback"
         aria-label="Restart audio playback"
       >
@@ -130,4 +128,3 @@ export const AudioPreview: React.FC<AudioPreviewProps> = ({ src, label, duration
     </div>
   );
 };
-

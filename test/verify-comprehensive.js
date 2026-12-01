@@ -2,7 +2,7 @@ import { decodeWav, inspectWavHeader } from '../src/lib/wav-decoder.ts';
 import { encodePcmToMp3 } from '../src/lib/mp3-encoder.ts';
 import { createZipFromMp3s } from '../src/lib/zip-handler.ts';
 import { formatBytes, formatDuration, calculateSizeReduction, getMp3Filename } from '../src/lib/file-utils.ts';
-import { MAX_FILE_SIZE } from '../src/lib/audio-validator.ts';
+import { MAX_FILE_SIZE, validateWavFile } from '../src/lib/audio-validator.ts';
 
 function createSyntheticWav({
   channels = 2,
@@ -224,6 +224,67 @@ async function runTestSuite() {
   // 18. Sync frames in generated MP3
   const hasValidSync = br192[0] === 0xff && (br192[1] & 0xe0) === 0xe0;
   assert(hasValidSync, '18. Valid MPEG audio synchronization frame header (0xFFE0 mask)');
+
+  // 19. Multi-channel (5.1 surround, 6 channels) normalized stereo downmix
+  const surroundWav = createSyntheticWav({ channels: 6, sampleRate: 48000, bitDepth: 16, durationSec: 0.5 });
+  const surroundDecoded = decodeWav(surroundWav);
+  const surroundMp3 = encodePcmToMp3(surroundDecoded, 192);
+  assert(
+    surroundDecoded.channels === 2 && surroundDecoded.right !== null && surroundMp3.length > 500,
+    '19. Multi-channel (6ch) normalized downmix to stereo MP3'
+  );
+
+  // 20. Large metadata chunk (> 64KB) before 'data' + accurate duration inspection via File
+  const audioPayload = createSyntheticWav({ channels: 2, sampleRate: 44100, bitDepth: 16, durationSec: 2.0 });
+  const listPaddingSize = 70000; // > 64KB
+  const totalWithList = audioPayload.byteLength + 8 + listPaddingSize;
+  const paddedBuf = new ArrayBuffer(totalWithList);
+  const paddedView = new DataView(paddedBuf);
+  const srcBytes = new Uint8Array(audioPayload);
+  const dstBytes = new Uint8Array(paddedBuf);
+  // Copy RIFF + WAVE + fmt (first 36 bytes)
+  dstBytes.set(srcBytes.subarray(0, 36), 0);
+  // Write 'LIST' chunk of 70,000 bytes
+  paddedView.setUint8(36, 0x4c); paddedView.setUint8(37, 0x49); paddedView.setUint8(38, 0x53); paddedView.setUint8(39, 0x54);
+  paddedView.setUint32(40, listPaddingSize, true);
+  // Copy 'data' chunk after LIST
+  dstBytes.set(srcBytes.subarray(36), 36 + 8 + listPaddingSize);
+  paddedView.setUint32(4, totalWithList - 8, true);
+
+  const largeMetaFile = new File([paddedBuf], 'studio-master.wav', { type: 'audio/wav' });
+  const largeMetaValidation = await validateWavFile(largeMetaFile);
+  assert(
+    largeMetaValidation.isValid &&
+      largeMetaValidation.metadata !== undefined &&
+      Math.abs(largeMetaValidation.metadata.duration - 2.0) < 0.05,
+    '20. Chunk walker handles >64KB metadata chunks and reports exact duration (2.0s)'
+  );
+
+  // 21. WAVE_FORMAT_EXTENSIBLE (0xFFFE) validation (reject unknown SubFormat instead of silent zeros)
+  const extBuf = new ArrayBuffer(68);
+  const extView = new DataView(extBuf);
+  extView.setUint8(0, 0x52); extView.setUint8(1, 0x49); extView.setUint8(2, 0x46); extView.setUint8(3, 0x46);
+  extView.setUint32(4, 60, true);
+  extView.setUint8(8, 0x57); extView.setUint8(9, 0x41); extView.setUint8(10, 0x56); extView.setUint8(11, 0x45);
+  extView.setUint8(12, 0x66); extView.setUint8(13, 0x6d); extView.setUint8(14, 0x74); extView.setUint8(15, 0x20);
+  extView.setUint32(16, 40, true);
+  extView.setUint16(20, 0xfffe, true); // Extensible
+  extView.setUint16(22, 2, true);
+  extView.setUint32(24, 44100, true);
+  extView.setUint32(28, 176400, true);
+  extView.setUint16(32, 4, true);
+  extView.setUint16(34, 16, true);
+  extView.setUint16(44, 99, true); // Unsupported SubFormat
+  extView.setUint8(60, 0x64); extView.setUint8(61, 0x61); extView.setUint8(62, 0x74); extView.setUint8(63, 0x61);
+  extView.setUint32(64, 4, true);
+
+  let extRejected = false;
+  try {
+    inspectWavHeader(extBuf);
+  } catch {
+    extRejected = true;
+  }
+  assert(extRejected, '21. Unsupported WAVE_FORMAT_EXTENSIBLE sub-format properly rejected');
 
   console.log(`\n=== ALL ${passedTests} TEST CASES PASSED SUCCESSFULLY ===`);
 }

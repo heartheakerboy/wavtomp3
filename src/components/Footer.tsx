@@ -1,5 +1,5 @@
 import React from 'react';
-import { Music, Shield, Zap, Lock } from 'lucide-react';
+import { Music, Lock } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (

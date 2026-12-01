@@ -1,37 +1,65 @@
 import React, { useState } from 'react';
 import type { AudioItem } from '../types/converter';
-import { formatBytes, calculateSizeReduction, downloadBlob, getMp3Filename } from '../lib/file-utils';
-import { createZipFromMp3s } from '../lib/zip-handler';
 import {
-  Download,
+  formatBytes,
+  calculateSizeReduction,
+  downloadBlob,
+  getMp3Filename,
+} from '../lib/file-utils';
+import {
   Trash2,
   Play,
   Archive,
   Loader2,
   Sparkles,
-  ArrowRight,
+  AlertCircle,
+  Plus,
 } from 'lucide-react';
 
 interface DownloadManagerProps {
   items: AudioItem[];
   onConvertAll: () => void;
   onClearAll: () => void;
+  onConvertAnother?: () => void;
+  onDownloadZip?: (count: number) => void;
   isConverting: boolean;
+}
+
+/**
+ * Ensures unique filenames inside a ZIP archive when multiple selected files share a basename.
+ */
+function buildUniqueZipEntries(completedItems: AudioItem[]) {
+  const seen = new Map<string, number>();
+  return completedItems.map((item) => {
+    const base = getMp3Filename(item.name);
+    const count = seen.get(base.toLowerCase()) || 0;
+    seen.set(base.toLowerCase(), count + 1);
+    const filename =
+      count === 0 ? base : base.replace(/\.mp3$/i, ` (${count + 1}).mp3`);
+    return {
+      filename,
+      blob: item.mp3Blob!,
+    };
+  });
 }
 
 export const DownloadManager: React.FC<DownloadManagerProps> = ({
   items,
   onConvertAll,
   onClearAll,
+  onConvertAnother,
+  onDownloadZip,
   isConverting,
 }) => {
   const [isZipping, setIsZipping] = useState(false);
   const [zipProgress, setZipProgress] = useState(0);
+  const [zipError, setZipError] = useState<string | null>(null);
 
   if (items.length === 0) return null;
 
   const waitingItems = items.filter((i) => i.status === 'waiting' || i.status === 'failed');
   const completedItems = items.filter((i) => i.status === 'completed' && i.mp3Blob);
+  const allCompleted = items.length > 0 && waitingItems.length === 0 && !isConverting;
 
   const totalOriginalBytes = items.reduce((acc, i) => acc + i.size, 0);
   const completedOriginalBytes = completedItems.reduce((acc, i) => acc + i.size, 0);
@@ -44,20 +72,21 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
     try {
       setIsZipping(true);
       setZipProgress(0);
+      setZipError(null);
 
-      const filesForZip = completedItems.map((item) => ({
-        filename: getMp3Filename(item.name),
-        blob: item.mp3Blob!,
-      }));
+      // Dynamically load JSZip only when user requests a ZIP archive
+      const { createZipFromMp3s } = await import('../lib/zip-handler');
+      const filesForZip = buildUniqueZipEntries(completedItems);
 
       const zipBlob = await createZipFromMp3s(filesForZip, (pct) => {
         setZipProgress(pct);
       });
 
       downloadBlob(zipBlob, `converted-mp3s-${Date.now()}.zip`);
+      onDownloadZip?.(completedItems.length);
     } catch (err) {
       console.error('ZIP creation failed:', err);
-      alert('Failed to generate ZIP archive.');
+      setZipError('Failed to generate ZIP archive. Try downloading files individually.');
     } finally {
       setIsZipping(false);
       setZipProgress(0);
@@ -72,7 +101,7 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
           <span className="font-semibold text-slate-800 dark:text-slate-200">
             {items.length} {items.length === 1 ? 'file' : 'files'} selected
           </span>
-          <span className="text-slate-400">•</span>
+          <span className="text-slate-400" aria-hidden="true">•</span>
           <span className="text-slate-500 dark:text-slate-400">
             Total WAV: {formatBytes(totalOriginalBytes)}
           </span>
@@ -81,7 +110,10 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
         {completedItems.length > 0 && (
           <div className="flex items-center gap-2">
             <span className="text-slate-500 dark:text-slate-400">
-              MP3 Total: <strong className="text-slate-800 dark:text-slate-200">{formatBytes(totalConvertedBytes)}</strong>
+              MP3 Total:{' '}
+              <strong className="text-slate-800 dark:text-slate-200">
+                {formatBytes(totalConvertedBytes)}
+              </strong>
             </span>
             {overallReduction > 0 && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/70 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
@@ -93,9 +125,19 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
         )}
       </div>
 
+      {zipError && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs"
+        >
+          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <span>{zipError}</span>
+        </div>
+      )}
+
       {/* Action buttons */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           {waitingItems.length > 0 && (
             <button
               type="button"
@@ -141,6 +183,17 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
               )}
             </button>
           )}
+
+          {allCompleted && onConvertAnother && (
+            <button
+              type="button"
+              onClick={onConvertAnother}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Convert Another File</span>
+            </button>
+          )}
         </div>
 
         <button
@@ -156,4 +209,3 @@ export const DownloadManager: React.FC<DownloadManagerProps> = ({
     </div>
   );
 };
-

@@ -28,6 +28,34 @@ const {
 const siteUrl = 'https://wavtomp3.pages.dev';
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
 const ogImageUrl = new URL('/og-image.png', siteUrl).href;
+
+// Automatically build BreadcrumbList JSON-LD when breadcrumbs are present
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl + '/',
+          },
+          ...breadcrumbs.map((crumb, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 2,
+            name: crumb.name,
+            item: new URL(crumb.url, siteUrl).href,
+          })),
+        ],
+      }
+    : null;
+
+const allSchemas = [
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+];
 ---
 
 <!doctype html>
@@ -45,6 +73,9 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WAV to MP3 Converter – Free In-Browser Audio Converter" />
     <meta property="og:site_name" content="WAV to MP3 Converter" />
 
     <!-- Twitter -->
@@ -52,9 +83,11 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="WAV to MP3 Converter – Free In-Browser Audio Converter" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <!-- Pre-theme script to avoid flash of light in dark mode -->
     <script is:inline>
@@ -75,11 +108,11 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
     </script>
 
     <!-- Structured Data JSON-LD -->
-    {schema && (
+    {allSchemas.length > 0 && (
       <script
         type="application/ld+json"
         is:inline
-        set:html={JSON.stringify(schema)}
+        set:html={JSON.stringify(allSchemas.length === 1 ? allSchemas[0] : allSchemas)}
       />
     )}
 
@@ -102,7 +135,14 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
     )}
   </head>
   <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-    <Header client:load />
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <Header client:load currentPath={Astro.url.pathname} />
 
     {breadcrumbs && breadcrumbs.length > 0 && (
       <div class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 py-2.5">
@@ -113,7 +153,7 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
             </li>
             {breadcrumbs.map((crumb, idx) => (
               <li class="flex items-center space-x-2">
-                <span class="text-slate-400 dark:text-slate-600">/</span>
+                <span class="text-slate-400 dark:text-slate-600" aria-hidden="true">/</span>
                 {idx === breadcrumbs.length - 1 ? (
                   <span class="font-medium text-slate-800 dark:text-slate-200" aria-current="page">{crumb.name}</span>
                 ) : (
@@ -126,11 +166,10 @@ const ogImageUrl = new URL('/og-image.png', siteUrl).href;
       </div>
     )}
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
     <Footer client:idle />
   </body>
 </html>
-
